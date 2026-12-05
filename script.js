@@ -31,7 +31,7 @@ function rs(){clearInterval(t);if(!reduce)t=setInterval(function(){go(i+1)},5000
 window.addEventListener('load',function(){[].forEach.call(document.querySelectorAll('.hbg i[data-bg]'),function(i){i.style.backgroundImage='url('+i.dataset.bg+')'})});
 /* Contact form: sends via Web3Forms; falls back to the visitor's email app if no key is set */
 var f=document.getElementById('f');
-if(f){f.addEventListener('submit',function(ev){ev.preventDefault();
+if(f){var t0=Date.now();f.addEventListener('submit',function(ev){ev.preventDefault();if(Date.now()-t0<2000){var s0=document.getElementById('fs');if(s0)s0.textContent=f.dataset.wait||'Please try again.';return}
 var st=document.getElementById('fs'),b=f.querySelector('button[type=submit]'),d=new FormData(f),key=d.get('access_key')||'';
 if(d.get('botcheck'))return;
 if(!key||key.indexOf('YOUR_')===0){var body='';d.forEach(function(v,k){if(['access_key','subject','from_name','botcheck'].indexOf(k)<0&&v)body+=k.replace('_',' ')+': '+v+'\n'});
