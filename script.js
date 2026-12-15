@@ -38,7 +38,7 @@ if(!key||key.indexOf('YOUR_')===0){var body='';d.forEach(function(v,k){if(['acce
 location.href='mailto:info@adhieexports.com?subject='+encodeURIComponent('Website enquiry: '+d.get('product'))+'&body='+encodeURIComponent(body);return}
 b.disabled=true;st.textContent='Sending...';
 fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(function(r){return r.json()}).then(function(j){
-if(!j.success)throw new Error();track('generate_lead',{form:'contact'});if(d.get('inquiry_type')!=='Manufacturing partnership')clearQuote();f.reset();st.textContent=f.dataset.ok||'Thank you! Your enquiry has been sent. We will review your requirements.'})
+if(!j.success)throw new Error();track('generate_lead',{form:'contact'});clearQuote();f.reset();st.textContent=f.dataset.ok||'Thank you! Your enquiry has been sent. We will reply within 1-2 business days.'})
 .catch(function(){st.textContent=f.dataset.err||'Sorry, it could not be sent. Please email info@adhieexports.com or WhatsApp +94 77 454 2610.'})
 .then(function(){b.disabled=false})})}
 
