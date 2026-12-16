@@ -12,8 +12,17 @@ function rs(){clearInterval(t);if(!reduce)t=setInterval(function(){show(cur+1)},
 hs.onmouseenter=function(){clearInterval(t)};hs.onmouseleave=rs}
 /* Product page: photo gallery. Uses images/<slug>-1.jpg ... -8.jpg */
 var g=document.querySelector('.gallery');
-if(g){var slug=g.dataset.slug,found=[],left=8;
-for(var n=1;n<=8;n++){(function(n){var im=new Image();im.alt=slug.replace(/-/g,' ')+' photo '+n;
+if(g){var slug=g.dataset.slug,found=[];
+var imageCounts={
+  'coco-grow-cubes':2,
+  'coco-grow-poles':3,
+  'cocopeat-discs-pellets':2,
+  'coir-pots-basket-liners':2,
+  'weed-control-mats':2
+};
+var total=imageCounts[slug]||8;
+var left=total;
+for(var n=1;n<=total;n++){(function(n){var im=new Image();im.alt=slug.replace(/-/g,' ')+' photo '+n;
 im.onload=function(){found[n]=im;done()};im.onerror=function(){done()};im.src='/images/'+slug+'-'+n+'.jpg'})(n)}
 function done(){if(--left)return;var ims=found.filter(Boolean);if(!ims.length)return;
 var box=document.createElement('div');box.className='gal';var tr=document.createElement('div');tr.className='track';
